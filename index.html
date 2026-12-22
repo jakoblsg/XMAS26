@@ -9,7 +9,7 @@
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#050505;color:#f3ede4;font:400 18px/1.45 Sofia,system-ui,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.sheet{position:fixed;left:50%;bottom:max(5.5vh,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(27rem,calc(100vw - 2.5rem));text-align:center;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.sheet{position:fixed;left:50%;bottom:max(5.5vh,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(29rem,calc(100vw - 2rem));text-align:center;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 .sheet.on{opacity:1;visibility:visible;transition:opacity .9s .3s,visibility 0s .3s}
 .sheet p{margin:0 0 1rem;text-wrap:balance;text-shadow:0 1px 14px #000,0 0 3px #000}
 form{display:flex;background:rgba(9,8,7,.82);border:1px solid #6d6355;border-radius:4px;transition:border-color .2s}
@@ -34,16 +34,16 @@ button:hover,.btn:hover{background:#e8fb6e}button:focus-visible,.btn:focus-visib
 #clock{position:fixed;inset:0 0 24vh;display:none;align-items:center;justify-content:center;gap:clamp(.7rem,3.2vw,3rem);pointer-events:none}.outside #clock{display:flex}
 #clock div{text-align:center}#clock b{display:block;font:900 clamp(4.6rem,17.5vw,14rem)/.86 SofiaXC,sans-serif;font-variant-numeric:tabular-nums;color:#fff8ea;text-shadow:0 .035em 0 #c7a5b8,0 .07em .2em rgba(20,20,60,.45)}
 #clock span{font:650 clamp(1rem,1.9vw,1.4rem)/1 Sofia,sans-serif;color:#fff8ea;text-shadow:0 1px 6px rgba(20,20,60,.6)}
-.outside .sheet p{color:#fff;font-weight:600;text-shadow:none;display:inline-block;background:#26305f;border-radius:4px;padding:.45rem .9rem}.outside form{background:#fffaf0;border-color:#fffaf0}.outside input{color:#1c2348}.outside input::placeholder{color:#6c6f8d}.outside form button{background:#c4212f;color:#fff}.outside form button:hover{background:#a81824}.outside form:focus-within{border-color:#c4212f}.outside .msg{color:#7a0f18!important;text-shadow:none!important;background:#fffaf0;border-radius:3px}.outside .sheet .msg{display:block;font-weight:600}.outside .msg:empty{visibility:hidden}
+.outside .sheet p{color:#fff;font-weight:600;text-shadow:none;display:inline-block;background:#26305f;border-radius:4px;padding:.45rem .9rem}.outside form{background:#fffaf0;border-color:#fffaf0}.outside input{color:#1c2348}.outside input::placeholder{color:#6c6f8d}.outside form button{background:#c4212f;color:#fff}.outside form button:hover{background:#a81824}.outside form:focus-within{border-color:#c4212f}.outside .sheet .msg{display:block;font-weight:700;color:#8e1420!important;background:#fffaf0}#wait p{margin:0 0 .5rem}.outside .msg:empty{visibility:hidden}
 #pre{background:#fffaf0;color:#1c2348;font-size:.95rem;padding:.75rem 1rem}
 @media (max-width:600px){#clock{flex-wrap:wrap;gap:1.4rem 1.6rem;align-content:center}#clock div{width:38%}#clock b{font-size:31vw}}
 </style></head><body>
 <canvas id="c" aria-hidden="true"></canvas><canvas id="sky" aria-hidden="true"></canvas><div id="clock" aria-hidden="true"><div><b id="nd">00</b><span id="ld">Tage</span></div><div><b id="nh">00</b><span id="lh">Stunden</span></div><div><b id="nm">00</b><span id="lm">Minuten</span></div><div><b id="ns">00</b><span id="ls">Sekunden</span></div></div><canvas id="fly" aria-hidden="true"></canvas><div class="bar t"></div><div class="bar b"></div>
 <p class="sr" id="live" role="status"></p>
-<section class="sheet" id="wait"><p>Hier gibt es noch nichts zu sehen, Arne. Außer ihm.</p><button id="pre" hidden>Timer überspringen (nur Vorschau)</button></section>
+<section class="sheet" id="wait"><p>Hier gibt es noch nichts zu sehen, Arne. Außer ihm.</p><p>Öffne diese Seite an Heiligabend bitte am PC, mit Ton.</p><button id="pre" hidden>Timer überspringen (nur Vorschau)</button></section>
 <section class="sheet" id="pw"><p>Die Zeit ist um. Wie lautet das Passwort?</p><form novalidate><label class="sr" for="i1">Passwort</label><input id="i1" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Passwort"><button>Weiter</button></form><p class="msg" role="alert"></p></section>
 <section class="sheet" id="riddle"><p>Löse den Fall und gib den vollen Namen ein. Dann öffnet sich das Tor.</p><a class="btn alt" id="dl">Rätsel herunterladen (PDF)</a><form novalidate><label class="sr" for="i2">Lösungswort</label><input id="i2" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Vor- und Nachname"><button>Tor öffnen</button></form><p class="msg" role="alert"></p></section>
 <section class="sheet" id="load"><p id="lt">Das Tor wird vorbereitet …</p></section>
 <section class="sheet" id="end"><h1>Padel-Training für uns zwei</h1><p>Frohe Weihnachten, Arne!</p><button id="again">Noch mal ansehen</button></section>
 <div class="tools"><button id="snd">Ton aus</button><button id="skip">Zum Ende</button></div>
-<script type="module" src="app.js"></script></body></html>
+<script type="module" src="app.js?v=3"></script></body></html>

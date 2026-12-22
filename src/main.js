@@ -37,7 +37,7 @@ function go(s) {
   if (s == 'pw' || s == 'riddle') { if (s == 'riddle') prepare(); if (!mobile) setTimeout(() => $('#' + s + ' input').focus({ preventScroll: true }), 900); }
 }
 const lev = (a, b) => { let p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] != b[j - 1])); p = c; } return p[b.length]; };
-const okPw = v => v == norm(CONFIG.password) || 'Falsches Passwort. Versuch es noch einmal.';
+const okPw = v => v.startsWith(norm(CONFIG.password)) || lev(v, norm(CONFIG.password)) <= 1 || 'Das ist nicht das Passwort. Versuch es noch einmal.';
 const okSol = v => { const [f, l] = CONFIG.solution.map(norm); if (lev(v, f + l) <= 2 || lev(v, l + f) <= 2) return true; return v == f || v == l ? 'Fast! Es fehlt noch die andere Hälfte des Namens.' : 'Falsche Anklage. Schau dir die Hinweise noch einmal an.'; };
 function bind(id, check, next) { const f = $(id + ' form'), i = f.querySelector('input'), m = $(id + ' .msg'); f.addEventListener('submit', e => { e.preventDefault(); const v = norm(i.value), k = v ? check(v) : 'Hier fehlt noch deine Antwort.'; if (k === true) { m.textContent = ''; i.blur(); next(); } else { m.textContent = k; f.classList.remove('no'); void f.offsetWidth; f.classList.add('no'); i.select(); } }); i.addEventListener('input', () => m.textContent = ''); }
 
