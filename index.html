@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Für Arne</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#16224a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316224a'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23fff0cf'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/sofia-xc.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:SofiaXC;src:url(fonts/sofia-xc.woff2) format('woff2');font-weight:1 1000;font-display:swap}
+@font-face{font-family:Sofia;src:url(fonts/sofia.woff2) format('woff2');font-weight:1 1000;font-display:swap}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#050505;color:#f3ede4;font:400 18px/1.45 Sofia,system-ui,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sheet{position:fixed;left:50%;bottom:max(5.5vh,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(27rem,calc(100vw - 2.5rem));text-align:center;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.sheet.on{opacity:1;visibility:visible;transition:opacity .9s .3s,visibility 0s .3s}
+.sheet p{margin:0 0 1rem;text-wrap:balance;text-shadow:0 1px 14px #000,0 0 3px #000}
+form{display:flex;background:rgba(9,8,7,.82);border:1px solid #6d6355;border-radius:4px;transition:border-color .2s}
+form:focus-within{border-color:#d9f04a}
+input{flex:1;min-width:0;background:none;border:0;color:#fff;font:600 1.25rem/1 Sofia,sans-serif;padding:1.05rem 1.1rem;outline:none}input::placeholder{color:#a79c8c;font-weight:400}
+button,.btn{font:750 1.1rem/1 Sofia,sans-serif;border:0;cursor:pointer;background:#d9f04a;color:#12150a;padding:1.05rem 1.35rem;border-radius:3px;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:#e8fb6e}button:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn.alt{background:rgba(9,8,7,.82);color:#f3ede4;border:1px solid #6d6355;margin-bottom:1rem;width:100%}.btn.alt:hover{border-color:#d9f04a}
+.msg{min-height:1.5em;margin:.7rem 0 0!important;color:#ffb59c;font-size:1rem}
+.no{animation:no .42s}@keyframes no{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+#end{bottom:max(6vh,env(safe-area-inset-bottom));width:min(38rem,calc(100vw - 2.5rem))}
+#end::before{content:'';position:absolute;inset:-3rem -40vw -12vh;background:linear-gradient(transparent,rgba(2,5,14,.82) 45%);z-index:-1}
+#end h1{font:800 clamp(2.1rem,5.4vw,3.6rem)/1 SofiaXC,sans-serif;margin:0 0 .5rem;text-shadow:0 2px 24px #000}
+#end p{font-size:clamp(1.05rem,2vw,1.3rem)}
+.tools{position:fixed;right:max(1rem,env(safe-area-inset-right));top:max(1rem,env(safe-area-inset-top));display:flex;gap:.5rem;opacity:0;visibility:hidden;transition:opacity .4s}
+.tools.on{opacity:1;visibility:visible}.tools button{background:rgba(0,0,0,.45);color:#fff;font-size:.95rem;font-weight:500;padding:.7rem .9rem}.tools button:hover{background:rgba(0,0,0,.75)}
+.bar{position:fixed;left:0;right:0;height:0;background:#000;transition:height 1.2s cubic-bezier(.6,0,.2,1);pointer-events:none}.bar.t{top:0}.bar.b{bottom:0}
+@media (min-aspect-ratio:3/2){.film .bar{height:var(--lb)}}
+@media (max-height:480px){.sheet{bottom:1rem}.sheet p{margin-bottom:.5rem}.msg{min-height:0}}
+[hidden]{display:none!important}
+#sky,#fly{opacity:0;visibility:hidden;transition:opacity 1.2s,visibility 1.2s}.outside #sky,.outside #fly{opacity:1;visibility:visible}.outside #c{visibility:hidden}
+#clock{position:fixed;inset:0 0 24vh;display:none;align-items:center;justify-content:center;gap:clamp(.7rem,3.2vw,3rem);pointer-events:none}.outside #clock{display:flex}
+#clock div{text-align:center}#clock b{display:block;font:900 clamp(4.6rem,17.5vw,14rem)/.86 SofiaXC,sans-serif;font-variant-numeric:tabular-nums;color:#fff8ea;text-shadow:0 .035em 0 #c7a5b8,0 .07em .2em rgba(20,20,60,.45)}
+#clock span{font:650 clamp(1rem,1.9vw,1.4rem)/1 Sofia,sans-serif;color:#fff8ea;text-shadow:0 1px 6px rgba(20,20,60,.6)}
+.outside .sheet p{color:#fff;font-weight:600;text-shadow:none;display:inline-block;background:#26305f;border-radius:4px;padding:.45rem .9rem}.outside form{background:#fffaf0;border-color:#fffaf0}.outside input{color:#1c2348}.outside input::placeholder{color:#6c6f8d}.outside form button{background:#c4212f;color:#fff}.outside form button:hover{background:#a81824}.outside form:focus-within{border-color:#c4212f}.outside .msg{color:#7a0f18!important;text-shadow:none!important;background:#fffaf0;border-radius:3px}.outside .sheet .msg{display:block;font-weight:600}.outside .msg:empty{visibility:hidden}
+#pre{background:#fffaf0;color:#1c2348;font-size:.95rem;padding:.75rem 1rem}
+@media (max-width:600px){#clock{flex-wrap:wrap;gap:1.4rem 1.6rem;align-content:center}#clock div{width:38%}#clock b{font-size:31vw}}
+</style></head><body>
+<canvas id="c" aria-hidden="true"></canvas><canvas id="sky" aria-hidden="true"></canvas><div id="clock" aria-hidden="true"><div><b id="nd">00</b><span id="ld">Tage</span></div><div><b id="nh">00</b><span id="lh">Stunden</span></div><div><b id="nm">00</b><span id="lm">Minuten</span></div><div><b id="ns">00</b><span id="ls">Sekunden</span></div></div><canvas id="fly" aria-hidden="true"></canvas><div class="bar t"></div><div class="bar b"></div>
+<p class="sr" id="live" role="status"></p>
+<section class="sheet" id="wait"><p>Hier gibt es noch nichts zu sehen, Arne. Außer ihm.</p><button id="pre" hidden>Timer überspringen (nur Vorschau)</button></section>
+<section class="sheet" id="pw"><p>Die Zeit ist um. Wie lautet das Passwort?</p><form novalidate><label class="sr" for="i1">Passwort</label><input id="i1" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Passwort"><button>Weiter</button></form><p class="msg" role="alert"></p></section>
+<section class="sheet" id="riddle"><p>Löse den Fall und gib den vollen Namen ein. Dann öffnet sich das Tor.</p><a class="btn alt" id="dl">Rätsel herunterladen (PDF)</a><form novalidate><label class="sr" for="i2">Lösungswort</label><input id="i2" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Vor- und Nachname"><button>Tor öffnen</button></form><p class="msg" role="alert"></p></section>
+<section class="sheet" id="load"><p id="lt">Das Tor wird vorbereitet …</p></section>
+<section class="sheet" id="end"><h1>Padel-Training für uns zwei</h1><p>Frohe Weihnachten, Arne!</p><button id="again">Noch mal ansehen</button></section>
+<div class="tools"><button id="snd">Ton aus</button><button id="skip">Zum Ende</button></div>
+<script type="module" src="app.js"></script></body></html>
